@@ -50,5 +50,22 @@ router.post('/', (req, res) => {
   });
 });
 
+router.patch('/:id/status', (req, res) => {
+  const { status } = req.body || {};
+  if (!statuses.includes(status))
+    return res.status(400).json({ error: 'Choose Open, Fulfilled or Cancelled.' });
+
+  const requests = readRecords('requests');
+  const request = requests.find(item => item.id === req.params.id);
+  if (!request) return res.status(404).json({ error: 'Request not found.' });
+  if (status === 'open' && !(new Date(request.requiredBy).getTime() > Date.now())) {
+    return res.status(409).json({ error: 'Requests past their deadline cannot be reopened.' });
+  }
+
+  request.status = status;
+  saveRecords('requests', requests);
+  res.json({ request });
+});
+
 
 module.exports = router;
