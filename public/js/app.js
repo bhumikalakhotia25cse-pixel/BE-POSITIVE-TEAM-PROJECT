@@ -268,3 +268,66 @@ async function loadData() {
 }
 
 // Each page only binds controls that exist in its HTML.
+async function init() {
+  setupNavigation();
+  setupDates();
+
+  const networkPanel = $('.two-panel .map');
+
+  if (networkPanel) {
+    networkPanel.style.gridColumn = '1 / -1';
+    networkPanel.style.minHeight = '240px';
+  }
+
+  const searchForm = $('#blood-search-form');
+
+  if (searchForm) {
+    text('#blood-search-form h1', 'Find blood donors.');
+
+    text(
+      '#blood-search-form .search-row .meta',
+      'Search registered donors by required blood group'
+    );
+
+    const requestedGroup =
+      new URLSearchParams(location.search).get('group') || stored('bePositiveLastRequestedGroup');
+
+    if (groups.includes(requestedGroup)) {
+      searchForm.querySelector(`input[value="${requestedGroup}"]`).checked = true;
+    }
+
+    searchForm.addEventListener('submit', event => {
+      event.preventDefault();
+      renderSearch();
+    });
+
+    searchForm.addEventListener('change', renderSearch);
+  }
+
+  if ($('#location-search-form')) {
+    setupLocationSearch(place => {
+      selectedLocation = place;
+      renderSearch();
+    });
+  }
+
+  const requestStatusFilter = $('#request-status-filter');
+  if (requestStatusFilter) {
+    const trackingId = new URLSearchParams(location.search).get('id');
+    if (trackingId) {
+      $('#request-status-controls').hidden = true;
+      $('#tracked-request-return').hidden = false;
+      text('#request-feed-heading', 'Track Request');
+    }
+    requestStatusFilter.addEventListener('change', render);
+  }
+  $('#hospital-request-status-filter')?.addEventListener('change', render);
+
+  if ($('[data-record-feature]')) setupRecordLists();
+
+  const ready = loadData();
+
+  await setupForms(ready, () => ({ activeDonor, loadingError }));
+}
+
+init().catch(error => console.error('Unable to initialize BE POSITIVE:', error));
