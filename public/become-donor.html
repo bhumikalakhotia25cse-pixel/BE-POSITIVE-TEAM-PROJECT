@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Become a Donor — BE POSITIVE</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a class="brand" href="index.html"> BE POSITIVE <span>+</span> </a>
+
+            <nav class="nav">
+                <a href="find-blood.html">Find Blood</a>
+                <a href="requests.html">Requests</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="signin.html">Sign In</a>
+                <a href="profile.html">Profile</a>
+                <a href="hospital-dashboard.html">Hospital Dashboard</a>
+
+                <a class="btn red" href="become-donor.html"> Become a Donor + </a>
+            </nav>
+        </header>
+
+        <main class="form-page page">
+            <div class="eyebrow">Join the network</div>
+
+            <h1>
+                Become<br />
+                a donor.
+            </h1>
+
+            <form id="donor-form" data-endpoint="donors">
+                <div class="field">
+                    <label for="donor-name">Full Name</label>
+                    <input
+                        id="donor-name"
+                        name="name"
+                        placeholder="Your name"
+                        required
+                        minlength="2"
+                        maxlength="100"
+                        autocomplete="name"
+                    />
+                </div>
+                <div class="field">
+                    <label for="donor-contact">Phone / Email</label>
+                    <input
+                        id="donor-contact"
+                        name="contact"
+                        type="text"
+                        placeholder="Your contact"
+                        required
+                        autocomplete="email"
+                    />
+                </div>
+                <div class="field">
+                    <label for="donor-blood">Blood Group</label>
+                    <select id="donor-blood" name="bloodGroup" required>
+                        <option value="">Choose blood group</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="donor-location">Location</label>
+                    <input
+                        id="donor-location"
+                        name="location"
+                        placeholder="City / Area"
+                        required
+                        minlength="2"
+                        maxlength="150"
+                        autocomplete="address-level2"
+                    />
+                </div>
+                <div class="field">
+                    <label for="last-donation">Last Donation (optional)</label>
+                    <input id="last-donation" name="lastDonation" type="date" />
+                </div>
+                <button class="btn red" type="submit">Join BE POSITIVE +</button>
+                <p class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </main>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
