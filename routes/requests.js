@@ -67,5 +67,29 @@ router.patch('/:id/status', (req, res) => {
   res.json({ request });
 });
 
+router.post('/:id/volunteers', (req, res) => {
+  const requests = readRecords('requests');
+  const request = requests.find(item => item.id === req.params.id);
+  if (!request) return res.status(404).json({ error: 'Request not found.' });
+  if (
+    (request.status && request.status !== 'open') ||
+    !(new Date(request.requiredBy).getTime() > Date.now())
+  ) {
+    return res.status(409).json({ error: 'This request is no longer current.' });
+  }
+
+  const donorId = req.body?.donorId;
+  if (!readRecords('donors').some(donor => donor.id === donorId)) {
+    return res.status(400).json({ error: 'Sign in with a registered donor first.' });
+  }
+
+  request.volunteers ||= [];
+  // A repeated click should only register the donor once.
+  if (!request.volunteers.includes(donorId)) {
+    request.volunteers.push(donorId);
+    saveRecords('requests', requests);
+  }
+  res.json({ request });
+});
 
 module.exports = router;
