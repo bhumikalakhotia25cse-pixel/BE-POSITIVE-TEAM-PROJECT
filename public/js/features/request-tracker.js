@@ -118,3 +118,48 @@ function helpButton(request, activeDonor) {
 }
 
 // Render blood requests
+export function renderRequests(
+  selector,
+  records,
+  { activeDonor, loadingError, mode = 'feed', onStatusSaved }
+) {
+  const container = $(selector);
+
+  if (!container) return;
+
+  container.setAttribute('aria-live', 'polite');
+  container.replaceChildren();
+
+  if (loadingError || !records.length) {
+    container.append(make('p', 'meta', loadingError || 'No blood requests match.'));
+
+    return;
+  }
+
+  records.forEach(request => {
+    const article = make('article', 'feed-item');
+    const details = make('div');
+    const status = mode === 'feed' ? 'open' : trackedRequestStatus(request);
+
+    details.append(
+      make('h3', '', `${request.bloodGroup} NEEDED`),
+
+      make(
+        'div',
+        'meta',
+        `${request.hospital} • ${request.units} unit(s) • Required by ${formatDate(request.requiredBy)}`
+      )
+    );
+
+    if (mode !== 'feed')
+      details.append(make('span', 'tag request-status', requestStatusLabels[status] || status));
+    article.append(details);
+    if (mode === 'manage') {
+      article.append(requestStatusControl(request, onStatusSaved));
+    } else if (status === 'open' && new Date(request.requiredBy).getTime() > Date.now()) {
+      article.append(helpButton(request, activeDonor));
+    }
+
+    container.append(article);
+  });
+}
