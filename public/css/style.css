@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Theme, shared typography, navigation and buttons */
+:root {
+    --cream: #eed9b9;
+    --beige: #e3cca9;
+    --red: #9b0f06;
+    --dark: #5e0006;
+    --ink: #260707;
+    --white: #fffaf1;
+    --line: #d4c0a1;
+    --success: #2a9d8f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: Inter, Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.display {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.container {
+    max-width: 1280px;
+    margin: auto;
+    padding: 48px;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px 48px;
+    border-bottom: 1px solid rgba(94, 0, 6, 0.18);
+}
+
+.brand {
+    font: 700 24px 'Space Grotesk';
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+
+.brand span,
+.accent {
+    color: var(--red);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.nav a:hover {
+    color: var(--red);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 2px solid var(--dark);
+    padding: 15px 24px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.btn.dark {
+    background: var(--dark);
+    color: #fff;
+}
+
+.btn.red {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+}
+
+.btn:hover {
+    filter: brightness(0.92);
+}
+
