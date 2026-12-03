@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Requests — BE POSITIVE</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a class="brand" href="index.html"> BE POSITIVE <span>+</span> </a>
+
+            <nav class="nav">
+                <a href="find-blood.html">Find Blood</a>
+                <a href="requests.html">Requests</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="signin.html">Sign In</a>
+                <a href="profile.html">Profile</a>
+                <a href="hospital-dashboard.html">Hospital Dashboard</a>
+
+                <a class="btn red" href="become-donor.html"> Become a Donor + </a>
+            </nav>
+        </header>
+
+        <main class="dashboard page">
+            <div class="eyebrow">Live community feed</div>
+
+            <h1>
+                People near you<br />
+                need help.
+            </h1>
+
+            <section class="feed">
+                <div class="section-head">
+                    <h2 id="request-feed-heading">Blood Requests</h2>
+                    <div class="rule"></div>
+                </div>
+
+                <div id="request-status-controls" class="feature-filters">
+                    <label class="feature-field">
+                        Request status
+                        <select id="request-status-filter">
+                            <option value="open">Open</option>
+                            <option value="fulfilled">Fulfilled</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="expired">Expired</option>
+                            <option value="all">All requests</option>
+                        </select>
+                    </label>
+                </div>
+                <a id="tracked-request-return" class="accent" href="requests.html" hidden
+                    >← All requests</a
+                >
+
+                <!-- The request tracker renders the saved status and available actions here. -->
+                <div id="all-requests-list">
+                    <p class="meta">Loading submitted blood requests...</p>
+                </div>
+            </section>
+        </main>
+
+        <nav class="mobile-nav">
+            <a href="index.html">Home</a>
+            <a href="find-blood.html">Find</a>
+
+            <a class="alert" href="emergency.html"> + </a>
+
+            <a href="dashboard.html">Impact</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
