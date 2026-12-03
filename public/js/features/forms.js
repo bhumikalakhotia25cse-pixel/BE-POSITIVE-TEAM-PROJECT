@@ -74,3 +74,66 @@ async function saveDonor(form, data, activeDonor) {
   window.location.href = 'profile.html';
 }
 
+function setSuggestedDeadline(input) {
+  input.value = localDate(new Date(Date.now() + oneHour)).slice(0, 16);
+}
+
+function setMinimumDeadline(input) {
+  input.min = localDate().slice(0, 16);
+}
+
+async function submitRequest(form, data) {
+  const result = await api('requests', 'POST', data);
+  store('bePositiveLastRequestedGroup', data.bloodGroup);
+  form.reset();
+  setSuggestedDeadline(form.elements.requiredBy);
+  setMinimumDeadline(form.elements.requiredBy);
+  message(form, result.message, 'success');
+
+  const searchLink = make('a', 'btn dark', 'Find matching donors →');
+  searchLink.href = `find-blood.html?group=${encodeURIComponent(data.bloodGroup)}`;
+  const trackLink = make('a', 'btn', 'Track this request →');
+  trackLink.href = `requests.html?id=${encodeURIComponent(result.request.id)}`;
+
+  form.querySelector('[data-request-links]')?.remove();
+  const links = make('div', 'feature-actions request-links');
+  links.dataset.requestLinks = 'true';
+  links.append(trackLink, searchLink);
+  form.append(links);
+}
+
+export function setupDates() {
+  const lastDonation = $('#last-donation');
+  if (lastDonation) lastDonation.max = localDate().slice(0, 10);
+
+  const requiredBy = $('#emergency-form [name="requiredBy"]');
+  if (!requiredBy) return;
+
+  requiredBy.setAttribute('aria-label', 'Required by: date and time');
+  requiredBy.setAttribute('aria-describedby', 'required-by-hint');
+
+  const hint = make(
+    'p',
+    '',
+    'Choose both a date and a time, including AM/PM if shown. Times use your device’s local time. The suggested deadline is one hour from now; change it as needed.'
+  );
+  hint.id = 'required-by-hint';
+  requiredBy.after(hint);
+
+  if (!requiredBy.value && !requiredBy.validity.badInput) setSuggestedDeadline(requiredBy);
+  setMinimumDeadline(requiredBy);
+
+  // Recalculate the minimum when a user returns to a form left open earlier.
+  requiredBy.addEventListener('focus', () => setMinimumDeadline(requiredBy));
+  requiredBy.addEventListener('input', () => {
+    requiredBy.setCustomValidity('');
+    message($('#emergency-form'), '');
+  });
+  requiredBy.addEventListener('invalid', () => {
+    const error = requiredBy.validity.rangeUnderflow
+      ? 'Choose a deadline later than the current date and time.'
+      : 'Complete both the date and time, including AM/PM if shown.';
+    message($('#emergency-form'), error, 'error');
+  });
+}
+
