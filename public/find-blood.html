@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Find Blood — BE POSITIVE</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a class="brand" href="index.html"> BE POSITIVE <span>+</span> </a>
+
+            <nav class="nav">
+                <a href="find-blood.html">Find Blood</a>
+                <a href="requests.html">Requests</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="signin.html">Sign In</a>
+                <a href="profile.html">Profile</a>
+                <a href="hospital-dashboard.html">Hospital Dashboard</a>
+
+                <a class="btn red" href="become-donor.html"> Become a Donor + </a>
+            </nav>
+        </header>
+
+        <main class="two-panel page">
+            <section class="panel left">
+                <form id="blood-search-form">
+                    <h1 class="page-title">
+                        Who needs<br />
+                        your help?
+                    </h1>
+
+                    <div class="blood-grid">
+                        <label>
+                            <input type="radio" name="bloodGroup" value="A+" checked />
+                            <span>A+</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="bloodGroup" value="A-" />
+                            <span>A−</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="bloodGroup" value="B+" />
+                            <span>B+</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="bloodGroup" value="B-" />
+                            <span>B−</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="bloodGroup" value="AB+" />
+                            <span>AB+</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="bloodGroup" value="AB-" />
+                            <span>AB−</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="bloodGroup" value="O+" />
+                            <span>O+</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="bloodGroup" value="O-" />
+                            <span>O−</span>
+                        </label>
+                    </div>
+
+                    <label class="feature-checkbox">
+                        <input id="find-available-donors" type="checkbox" />
+                        Available donors only
+                    </label>
+
+                    <div class="search-row">
+                        <span class="meta"> Search submitted blood requests </span>
+
+                        <button class="btn dark" type="submit">Search →</button>
+                    </div>
+                </form>
+
+                <form id="location-search-form" class="location-search">
+                    <label class="feature-field">
+                        City or PIN code
+                        <input
+                            name="q"
+                            type="search"
+                            placeholder="e.g. Delhi or 110001"
+                            minlength="2"
+                            maxlength="80"
+                            required
+                        />
+                    </label>
+                    <button class="btn dark" type="submit">Look up location</button>
+                </form>
+                <label class="feature-field">
+                    Filter donors by location
+                    <select id="donor-location-filter" disabled>
+                        <option value="">All locations</option>
+                    </select>
+                </label>
+                <p id="location-search-message" class="form-message" role="status"></p>
+                <p class="meta location-credit">
+                    City data from
+                    <a href="https://open-meteo.com/en/docs/geocoding-api">Open-Meteo</a> and
+                    <a href="https://www.geonames.org/">GeoNames</a>. PIN data from
+                    <a href="https://api.postalpincode.in/pincode/110001">Postal PIN Code API</a>.
+                </p>
+                <a class="accent feature-link" href="camps.html">Upcoming donation camps →</a>
+            </section>
+
+            <section id="results" class="results" data-blood-results>
+                <div class="section-head">
+                    <h2>Results</h2>
+
+                    <span class="meta" id="find-blood-count">Loading donors...</span>
+                </div>
+
+                <div id="find-blood-results-list">
+                    <p class="meta">Loading registered donors...</p>
+                </div>
+            </section>
+
+            <aside class="map">
+                <div class="pin a"></div>
+                <div class="pin b"></div>
+                <div class="pin c"></div>
+
+                <div class="live">
+                    <small> Live Network </small>
+
+                    <strong id="find-blood-network-count">
+                        Loading registered donor count...
+                    </strong>
+                </div>
+            </aside>
+        </main>
+
+        <nav class="mobile-nav">
+            <a href="index.html"> Home </a>
+
+            <a href="find-blood.html"> Find </a>
+
+            <a class="alert" href="emergency.html"> + </a>
+
+            <a href="dashboard.html"> Impact </a>
+
+            <a href="profile.html"> Profile </a>
+        </nav>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
