@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Donation Camps — BE POSITIVE</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <header class="site-header">
+            <a class="brand" href="index.html">BE POSITIVE <span>+</span></a>
+            <nav class="nav">
+                <a href="find-blood.html">Find Blood</a>
+                <a href="requests.html">Requests</a>
+                <a href="camps.html">Donation Camps</a>
+                <a href="hospital-dashboard.html">Hospital Dashboard</a>
+                <a class="btn red" href="become-donor.html">Become a Donor +</a>
+            </nav>
+        </header>
+
+        <main class="dashboard page" data-record-feature="camps">
+            <h1>Donation Camps</h1>
+            <section class="feed" aria-labelledby="upcoming-camps-heading">
+                <div class="section-head">
+                    <h2 id="upcoming-camps-heading">Upcoming camps</h2>
+                    <div class="rule"></div>
+                </div>
+                <div data-record-list aria-live="polite">
+                    <p class="meta">Loading camps...</p>
+                </div>
+            </section>
+        </main>
+
+        <nav class="mobile-nav">
+            <a href="index.html">Home</a>
+            <a href="find-blood.html">Find</a>
+            <a class="alert" href="emergency.html" aria-label="Emergency request">+</a>
+            <a href="camps.html">Camps</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
