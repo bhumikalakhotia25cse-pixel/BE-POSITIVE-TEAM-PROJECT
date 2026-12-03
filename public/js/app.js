@@ -251,3 +251,20 @@ function setupNavigation() {
 }
 
 // Load the two JSON-backed collections before rendering page-specific data.
+async function loadData() {
+  try {
+    [donors, requests] = await Promise.all([api('donors'), api('requests')]);
+
+    if (!Array.isArray(donors) || !Array.isArray(requests)) {
+      throw new Error('The server returned invalid data.');
+    }
+
+    activeDonor = donors.find(item => item.id === stored(activeKey)) || null;
+  } catch (error) {
+    loadingError = error.message;
+  }
+
+  render();
+}
+
+// Each page only binds controls that exist in its HTML.
