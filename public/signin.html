@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Sign In — BE POSITIVE</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a class="brand" href="index.html"> BE POSITIVE <span>+</span> </a>
+
+            <nav class="nav">
+                <a href="find-blood.html">Find Blood</a>
+                <a href="requests.html">Requests</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="signin.html">Sign In</a>
+                <a href="profile.html">Profile</a>
+                <a href="hospital-dashboard.html">Hospital Dashboard</a>
+
+                <a class="btn red" href="become-donor.html"> Become a Donor + </a>
+            </nav>
+        </header>
+
+        <main class="auth page">
+            <div class="auth-card">
+                <h1>
+                    Welcome to<br />
+                    Be Positive.
+                </h1>
+
+                <h2>Helping should be easy.</h2>
+
+                <form id="signin-form" data-endpoint="signins">
+                    <div class="field">
+                        <label>Phone / Email</label>
+                        <input
+                            name="contact"
+                            type="text"
+                            placeholder="Enter your details"
+                            required
+                            autocomplete="username"
+                        />
+                    </div>
+
+                    <div class="field">
+                        <label>Password</label>
+                        <input
+                            name="password"
+                            type="password"
+                            placeholder="••••••••"
+                            required
+                            minlength="6"
+                            autocomplete="current-password"
+                        />
+                    </div>
+
+                    <button class="btn dark" style="width: 100%; padding: 20px">Let's Go →</button>
+                    <p class="form-message" role="status" aria-live="polite"></p>
+                </form>
+
+                <p style="text-align: center; margin-top: 35px">
+                    <a href="index.html">← Back to Home</a>
+                </p>
+            </div>
+        </main>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
