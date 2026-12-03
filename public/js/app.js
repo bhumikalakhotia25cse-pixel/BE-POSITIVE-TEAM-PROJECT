@@ -104,3 +104,72 @@ function renderSearch() {
 }
 
 // Render donor profile
+function renderProfile() {
+  if (!$('#profile-name')) return;
+
+  const donor = activeDonor;
+  if ($('#donor-available')) setupDonorAvailability(donor);
+
+  text('#profile-name', donor?.name || 'No donor selected');
+
+  text('#profile-blood-group', donor?.bloodGroup || '—');
+
+  text('#profile-badge', donor ? '✓ Registered Donor' : 'Registration required');
+
+  text(
+    '#profile-contact-location',
+    donor ? `${donor.contact} • ${donor.location}` : 'Register or sign in to view your profile.'
+  );
+
+  text(
+    '#profile-message',
+    loadingError ||
+      (donor
+        ? `Registered ${formatDate(donor.createdAt)}.`
+        : 'Please register as a donor or sign in first.')
+  );
+
+  text(
+    '#donation-history',
+    donor?.lastDonation
+      ? `Last donation reported: ${donor.lastDonation}. No verified donation records yet.`
+      : 'No verified donation records yet.'
+  );
+
+  text('#regular-donor-badge', donor ? '✓ Registered Donor' : 'Registration required');
+
+  const edit = $('#edit-profile-link');
+
+  if (edit) {
+    edit.href = donor ? 'become-donor.html?edit=1' : 'become-donor.html';
+  }
+
+  ['emergency-alerts', 'location-sharing', 'public-profile'].forEach(name => {
+    const input = $(`#pref-${name}`);
+
+    if (!input) return;
+
+    input.disabled = !donor;
+
+    const key = `bePositive:${donor?.id}:${name}`;
+
+    input.checked = stored(key) === 'true';
+
+    input.addEventListener('change', () => {
+      const saved = store(key, String(input.checked));
+
+      if (!saved) {
+        input.checked = !input.checked;
+      }
+
+      text(
+        '#profile-message',
+        saved
+          ? 'Preference saved on this browser. SMS and hospital sharing are not connected in this demo.'
+          : 'Browser storage is unavailable; preference was not saved.'
+      );
+    });
+  });
+}
+
+// Update dashboard statistics
