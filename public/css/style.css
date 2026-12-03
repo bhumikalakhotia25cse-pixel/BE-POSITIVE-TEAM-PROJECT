@@ -383,3 +383,50 @@ button {
     letter-spacing: -0.06em;
 }
 
+/* Functional form states */
+/* Feedback, filters and controls shared by the feature pages */
+.form-message {
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.form-message.success {
+    color: #16834a;
+}
+.form-message.error {
+    color: #c62828;
+}
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #e95b62;
+    outline-offset: 3px;
+}
+.choice {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.choice input {
+    accent-color: var(--red);
+}
+
+.feature-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font-weight: 700;
+}
+
+.feature-field input,
+.feature-field select,
+.request-status-form select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    background: #fff;
+}
+
