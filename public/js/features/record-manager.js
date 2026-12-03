@@ -47,6 +47,24 @@ export function setupRecordLists() {
       details.append(make('h3', '', title), make('p', 'meta', summary));
       card.append(details);
 
+      if (form) {
+        const actions = make('div', 'feature-actions');
+        const editButton = make('button', 'btn dark', 'Edit');
+        const removeButton = make('button', 'btn', 'Remove');
+        editButton.type = 'button';
+        removeButton.type = 'button';
+        editButton.addEventListener('click', () => edit(record));
+        removeButton.addEventListener('click', () => {
+          if (busy || !window.confirm(`Remove ${title}?`)) return;
+          save(async () => {
+            await api(`${endpoint}/${record._id}`, 'DELETE');
+            if (editingId === record._id) resetForm();
+            return 'Record removed.';
+          });
+        });
+        actions.append(editButton, removeButton);
+        card.append(actions);
+      }
       return card;
     }
 
@@ -66,6 +84,47 @@ export function setupRecordLists() {
       }
     }
 
+    async function save(action) {
+      busy = true;
+      const controls = form.querySelectorAll('input, select, button');
+      controls.forEach(control => {
+        control.disabled = true;
+      });
+      notice.textContent = 'Saving…';
+      try {
+        notice.textContent = await action();
+        await refresh();
+      } catch (error) {
+        notice.textContent = error.message;
+      } finally {
+        controls.forEach(control => {
+          control.disabled = false;
+        });
+        busy = false;
+      }
+    }
+
+    if (form) {
+      form.elements.cancel.addEventListener('click', resetForm);
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (busy) return;
+        save(async () => {
+          const fields = form.elements;
+          const record = inventory
+            ? { bloodGroup: fields.bloodGroup.value, units: Number(fields.units.value) }
+            : {
+                name: fields.name.value.trim(),
+                venue: fields.venue.value.trim(),
+                startsAt: new Date(fields.startsAt.value).toISOString()
+              };
+          const route = editingId ? `${endpoint}/${editingId}` : endpoint;
+          await api(route, editingId ? 'PATCH' : 'POST', record);
+          resetForm();
+          return 'Changes saved.';
+        });
+      });
+    }
     refresh();
   });
 }
