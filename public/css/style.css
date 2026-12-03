@@ -455,6 +455,152 @@ button {
     margin-top: 7px;
 }
 
+/* Emergency request, registration and sign-in forms */
+.emergency {
+    min-height: calc(100vh - 100px);
+    background: var(--red);
+    color: #fff;
+    padding: 64px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.emergency:before {
+    content: '+';
+    position: absolute;
+    font: 300 90vw / 1 'Space Grotesk';
+    opacity: 0.035;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.emergency-inner {
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+}
+
+.emergency h1 {
+    text-align: center;
+    font: 700 clamp(54px, 8vw, 110px) / 0.88 'Space Grotesk';
+    text-transform: uppercase;
+    letter-spacing: -0.06em;
+    margin: 0 0 70px;
+}
+
+.em-step {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 0 0 24px;
+    margin: 20px 0;
+}
+
+.em-num {
+    background: #fff;
+    color: var(--dark);
+    font: 700 30px 'Space Grotesk';
+    padding: 10px 14px;
+    min-width: 78px;
+    text-align: center;
+}
+
+.em-step h2 {
+    font: 700 40px 'Space Grotesk';
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.em-step-content {
+    flex: 1;
+}
+
+.em-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 12px 0;
+    font-size: 26px;
+    outline: none;
+}
+
+.em-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.choice-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.choice {
+    border: 2px solid #fff;
+    padding: 12px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.auth {
+    min-height: calc(100vh - 100px);
+    display: grid;
+    place-items: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+.auth-card {
+    width: min(100%, 520px);
+}
+
+.auth h1 {
+    font: 700 64px / 0.9 'Space Grotesk';
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+}
+
+.auth h2 {
+    color: var(--red);
+    font: 500 26px 'Space Grotesk';
+}
+
+.field {
+    margin: 24px 0;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 2px solid rgba(94, 0, 6, 0.25);
+    background: transparent;
+    padding: 14px 0;
+    font-size: 22px;
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--red);
+}
+
 /* Donor profile and preferences */
 .profile {
     max-width: 1100px;
