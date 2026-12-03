@@ -116,3 +116,48 @@ test('JSON-backed registration, availability, requests and volunteering', async 
   }
 });
 
+test('location search returns city and PIN data and handles provider errors', async () => {
+  const upstream = http.createServer((req, res) => {
+    if (req.url === '/pincode/110001') {
+      res.end(JSON.stringify([{ PostOffice: [{ Block: 'New Delhi', State: 'Delhi' }] }]));
+    } else if (req.url.startsWith('/v1/search?name=Delhi&countryCode=IN')) {
+      res.end(
+        JSON.stringify({
+          results: [
+            { name: 'Delhi', admin1: 'Delhi' },
+            { name: 'Delhi', admin1: 'Delhi' }
+          ]
+        })
+      );
+    } else {
+      res.writeHead(503).end();
+    }
+  });
+  await new Promise(resolve => upstream.listen(0, '127.0.0.1', resolve));
+  const upstreamUrl = `http://127.0.0.1:${upstream.address().port}`;
+  process.env.GEOCODING_BASE_URL = upstreamUrl;
+  process.env.POSTAL_API_BASE_URL = upstreamUrl;
+  const server = require('../server');
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const lookup = query =>
+    fetch(`http://127.0.0.1:${server.address().port}/api/locations?q=${query}`);
+
+  try {
+    const cities = await (await lookup('Delhi')).json();
+    assert.deepEqual(cities, [
+      { id: 'delhi,delhi', city: 'Delhi', state: 'Delhi', postalCodes: [] }
+    ]);
+    const postal = await (await lookup('110001')).json();
+    assert.equal(postal[0].city, 'New Delhi');
+    assert.deepEqual(postal[0].postalCodes, ['110001']);
+    assert.equal((await lookup('x')).status, 400);
+    assert.equal((await lookup('Unavailable')).status, 502);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    await new Promise(resolve => upstream.close(resolve));
+    delete process.env.GEOCODING_BASE_URL;
+    delete process.env.POSTAL_API_BASE_URL;
+  }
+});
+
+// Load the real browser modules with only the globals those tests need.
