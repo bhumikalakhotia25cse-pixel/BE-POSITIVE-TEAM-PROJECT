@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Emergency Request — BE POSITIVE</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <main class="emergency">
+            <div class="emergency-inner">
+                <h1>We need blood. Now.</h1>
+                <form id="emergency-form" data-endpoint="requests">
+                    <div class="em-step">
+                        <div class="em-num">01</div>
+                        <div class="em-step-content">
+                            <h2>Who needs it?</h2>
+                            <input
+                                class="em-input"
+                                name="patient"
+                                placeholder="Patient Name or ID"
+                                required
+                                minlength="2"
+                                maxlength="100"
+                            />
+                        </div>
+                    </div>
+                    <div class="em-step">
+                        <div class="em-num">02</div>
+                        <div class="em-step-content">
+                            <h2>What blood type?</h2>
+                            <div class="choice-row">
+                                <label class="choice"
+                                    ><input type="radio" name="bloodGroup" value="A+" required />
+                                    A+</label
+                                >
+                                <label class="choice"
+                                    ><input type="radio" name="bloodGroup" value="A-" /> A−</label
+                                >
+                                <label class="choice"
+                                    ><input type="radio" name="bloodGroup" value="B+" /> B+</label
+                                >
+                                <label class="choice"
+                                    ><input type="radio" name="bloodGroup" value="B-" /> B−</label
+                                >
+                                <label class="choice"
+                                    ><input type="radio" name="bloodGroup" value="AB+" /> AB+</label
+                                >
+                                <label class="choice"
+                                    ><input type="radio" name="bloodGroup" value="AB-" /> AB−</label
+                                >
+                                <label class="choice"
+                                    ><input type="radio" name="bloodGroup" value="O+" /> O+</label
+                                >
+                                <label class="choice"
+                                    ><input type="radio" name="bloodGroup" value="O-" /> O−</label
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="em-step">
+                        <div class="em-num">03</div>
+                        <div class="em-step-content">
+                            <h2>How much?</h2>
+                            <input
+                                class="em-input"
+                                name="units"
+                                type="number"
+                                min="1"
+                                max="100"
+                                step="1"
+                                placeholder="Number of units"
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div class="em-step">
+                        <div class="em-num">04</div>
+                        <div class="em-step-content">
+                            <h2>Where?</h2>
+                            <input
+                                class="em-input"
+                                name="hospital"
+                                placeholder="Hospital / Location"
+                                required
+                                minlength="2"
+                                maxlength="200"
+                            />
+                        </div>
+                    </div>
+                    <div class="em-step">
+                        <div class="em-num">05</div>
+                        <div class="em-step-content">
+                            <h2>When?</h2>
+                            <input
+                                class="em-input"
+                                name="requiredBy"
+                                type="datetime-local"
+                                required
+                            />
+                            <div class="actions">
+                                <button class="btn" type="submit">Send Emergency Alert +</button
+                                ><a href="index.html">← Back Home</a>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </main>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
