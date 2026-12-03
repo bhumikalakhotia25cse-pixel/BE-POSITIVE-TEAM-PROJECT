@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Hospital Dashboard — BE POSITIVE</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a class="brand" href="index.html"> BE POSITIVE <span>+</span> </a>
+
+            <nav class="nav">
+                <a href="find-blood.html">Find Blood</a>
+                <a href="requests.html">Requests</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="signin.html">Sign In</a>
+                <a href="profile.html">Profile</a>
+                <a href="hospital-dashboard.html">Hospital Dashboard</a>
+
+                <a class="btn red" href="become-donor.html"> Become a Donor + </a>
+            </nav>
+        </header>
+
+        <main class="dashboard page">
+            <h1 style="font-size: clamp(45px, 6vw, 80px)">
+                Good morning,<br />
+                CityCare.
+            </h1>
+
+            <div class="stats">
+                <div class="stat dark">
+                    <small>Registered Donors</small>
+                    <strong id="hospital-total-donors">0</strong>
+                </div>
+
+                <div class="stat" style="background: var(--red); color: #fff; border: 0">
+                    <small>Blood Groups Needed</small>
+                    <strong id="hospital-critical-groups">0</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Pending Requests</small>
+                    <strong id="hospital-pending-count">0</strong>
+                </div>
+
+                <div class="stat white">
+                    <small>Donations Recorded Today</small>
+                    <strong id="hospital-donations-today" style="color: var(--success)">0</strong>
+                </div>
+            </div>
+
+            <!-- The inventory and camp sections use the same record manager. -->
+            <section class="feed" data-record-feature="inventory">
+                <div class="section-head">
+                    <h2>Blood Inventory</h2>
+                    <div class="rule"></div>
+                    <a class="accent" href="emergency.html"> Request Supply → </a>
+                </div>
+
+                <form class="record-form" data-record-form>
+                    <label class="feature-field">
+                        Blood group
+                        <select name="bloodGroup" required>
+                            <option value="">Choose blood group</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </label>
+                    <label class="feature-field">
+                        Available units
+                        <input name="units" type="number" min="0" step="1" required />
+                    </label>
+                    <div class="feature-actions">
+                        <button class="btn dark" name="save" type="submit">Add stock</button>
+                        <button class="btn" name="cancel" type="button" hidden>Cancel edit</button>
+                    </div>
+                </form>
+                <p class="form-message" data-record-message role="status"></p>
+                <div id="hospital-inventory" data-record-list aria-live="polite">
+                    <p class="meta">Loading inventory...</p>
+                </div>
+            </section>
+
+            <section class="feed">
+                <div class="section-head">
+                    <h2>Manage Requests</h2>
+                    <div class="rule"></div>
+                </div>
+                <div class="feature-filters">
+                    <label class="feature-field">
+                        Request status
+                        <select id="hospital-request-status-filter">
+                            <option value="open">Open</option>
+                            <option value="fulfilled">Fulfilled</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="expired">Expired</option>
+                            <option value="all">All requests</option>
+                        </select>
+                    </label>
+                </div>
+                <p id="hospital-request-message" class="form-message" role="status"></p>
+                <div id="hospital-requests">
+                    <p class="meta">Loading requests...</p>
+                </div>
+            </section>
+
+            <section class="feed" data-record-feature="camps">
+                <div class="section-head">
+                    <h2>Manage Donation Camps</h2>
+                    <div class="rule"></div>
+                    <a class="accent" href="camps.html">Upcoming camps →</a>
+                </div>
+                <form class="record-form" data-record-form>
+                    <label class="feature-field">
+                        Camp name
+                        <input name="name" minlength="2" maxlength="100" required />
+                    </label>
+                    <label class="feature-field">
+                        Venue
+                        <input name="venue" minlength="2" maxlength="200" required />
+                    </label>
+                    <label class="feature-field">
+                        Date and time
+                        <input name="startsAt" type="datetime-local" required />
+                    </label>
+                    <div class="feature-actions">
+                        <button class="btn dark" name="save" type="submit">Add camp</button>
+                        <button class="btn" name="cancel" type="button" hidden>Cancel edit</button>
+                    </div>
+                </form>
+                <p class="form-message" data-record-message role="status"></p>
+                <div data-record-list aria-live="polite">
+                    <p class="meta">Loading camps...</p>
+                </div>
+            </section>
+        </main>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
