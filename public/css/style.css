@@ -280,3 +280,106 @@ button {
     color: var(--red);
 }
 
+/* Donor profile and preferences */
+.profile {
+    max-width: 1100px;
+    margin: auto;
+    padding: 48px;
+}
+
+.profile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    border-bottom: 2px solid rgba(94, 0, 6, 0.12);
+    padding-bottom: 42px;
+    margin-bottom: 50px;
+}
+
+.profile h1 {
+    font: 700 clamp(52px, 7vw, 92px) / 0.9 'Space Grotesk';
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+}
+
+.badge {
+    display: inline-flex;
+    gap: 8px;
+    background: rgba(42, 157, 143, 0.1);
+    color: var(--success);
+    padding: 9px 13px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+}
+
+.honors {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.honor {
+    width: 130px;
+    height: 130px;
+    border: 2px solid var(--dark);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-weight: 700;
+}
+
+.honor.red {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+}
+
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 22px;
+    margin: 12px 0;
+}
+
+.controls {
+    background: #f5e4c8;
+    padding: 24px;
+}
+
+.controls h3 {
+    font: 700 22px 'Space Grotesk';
+    text-transform: uppercase;
+}
+
+.control {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+    font-size: 13px;
+}
+
+.form-page {
+    max-width: 800px;
+    margin: auto;
+    padding: 48px;
+}
+
+.form-page h1 {
+    font: 700 clamp(50px, 7vw, 90px) / 0.9 'Space Grotesk';
+    text-transform: uppercase;
+    letter-spacing: -0.06em;
+}
+
