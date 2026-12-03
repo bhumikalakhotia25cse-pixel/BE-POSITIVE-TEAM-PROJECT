@@ -430,3 +430,42 @@ a:focus-visible {
     background: #fff;
 }
 
+.feature-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feature-actions [hidden] {
+    display: none;
+}
+
+.feature-filters {
+    max-width: 240px;
+    margin: 16px 0;
+}
+
+.request-status {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.request-status-form {
+    display: grid;
+    gap: 8px;
+    min-width: 165px;
+}
+
+.request-status-form .form-message:empty,
+.form-message[data-record-message]:empty {
+    display: none;
+}
+
+.request-links {
+    margin-top: 14px;
+}
+button.btn {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+}
