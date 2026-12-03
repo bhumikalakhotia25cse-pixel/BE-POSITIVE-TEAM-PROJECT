@@ -677,6 +677,30 @@ a:focus-visible {
     background: #fff;
 }
 
+.feature-checkbox,
+.feature-link {
+    display: inline-block;
+    margin-top: 14px;
+}
+
+.location-credit a {
+    text-decoration: underline;
+}
+
+.location-search,
+.record-form {
+    margin: 20px 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+}
+
+.record-form .feature-field,
+.location-search .feature-field {
+    flex: 1 1 145px;
+}
+
 .feature-actions {
     display: flex;
     flex-wrap: wrap;
