@@ -558,6 +558,78 @@ button {
     letter-spacing: -0.06em;
 }
 
+/* Responsive layout and mobile navigation */
+.mobile-nav {
+    display: none;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .site-header {
+        padding: 24px;
+    }
+
+    .nav {
+        gap: 16px;
+        font-size: 11px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 24px;
+    }
+
+    .hero h1 {
+        font-size: clamp(70px, 16vw, 130px);
+    }
+
+    .visual {
+        min-height: 430px;
+    }
+
+    .two-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .left {
+        border-right: 0;
+    }
+
+    .map {
+        display: none;
+    }
+
+    .dashboard,
+    .profile,
+    .form-page {
+        padding: 32px 24px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .steps-line {
+        margin-top: 65px;
+    }
+
+    .impact {
+        padding: 40px 28px;
+    }
+}
+
+/* Mobile */
+
 /* Functional form states */
 /* Feedback, filters and controls shared by the feature pages */
 .form-message {
