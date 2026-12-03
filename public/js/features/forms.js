@@ -137,3 +137,63 @@ export function setupDates() {
   });
 }
 
+export async function setupForms(ready, getPageState) {
+  const signin = $('#signin-form');
+  if (signin) {
+    const password = signin.elements.password;
+    password.required = false;
+    password.disabled = true;
+    password.placeholder = 'Not used in this demo';
+    message(
+      signin,
+      'Demo sign-in: use your registered phone or email. No password authentication is provided.'
+    );
+  }
+
+  for (const form of document.querySelectorAll('form[data-endpoint]')) {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (form.dataset.busy === 'true' || !form.reportValidity()) return;
+
+      const button = form.querySelector('button');
+      const label = button.textContent;
+      form.dataset.busy = 'true';
+      button.disabled = true;
+      button.textContent = 'Saving…';
+
+      try {
+        await ready;
+        const data = {};
+        for (const [key, value] of new FormData(form)) data[key] = String(value).trim();
+        validate(form, data);
+
+        if (form.id === 'signin-form') await signIn(data);
+        else if (form.id === 'donor-form') await saveDonor(form, data, getPageState().activeDonor);
+        else await submitRequest(form, data);
+      } catch (error) {
+        message(form, error.message, 'error');
+      } finally {
+        form.dataset.busy = 'false';
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+
+  // Profile edit fields depend on the donor loaded by the shared page script.
+  await ready;
+  const donorForm = $('#donor-form');
+  if (!donorForm || !editingProfile()) return;
+
+  const { activeDonor, loadingError } = getPageState();
+  if (!activeDonor) {
+    message(donorForm, loadingError || 'Please sign in before editing a profile.', 'error');
+    return;
+  }
+
+  for (const field of ['name', 'contact', 'bloodGroup', 'location', 'lastDonation']) {
+    donorForm.elements[field].value = activeDonor[field] || '';
+  }
+  donorForm.querySelector('button').textContent = 'Save Profile →';
+  text('main h1', 'Edit your profile.');
+}
