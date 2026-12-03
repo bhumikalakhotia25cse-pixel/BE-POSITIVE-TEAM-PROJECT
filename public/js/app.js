@@ -232,3 +232,22 @@ function render() {
   renderProfile();
 }
 
+function setupNavigation() {
+  const navigation = $('.site-header .nav');
+
+  if (navigation && !navigation.querySelector('a[href="emergency.html"]')) {
+    const emergencyLink = make('a', 'btn red', 'Emergency Request +');
+
+    emergencyLink.href = 'emergency.html';
+
+    navigation.append(emergencyLink);
+  }
+
+  document.querySelectorAll('.nav a, .mobile-nav a').forEach(link => {
+    if (new URL(link.href).pathname === location.pathname) {
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+}
+
+// Load the two JSON-backed collections before rendering page-specific data.
