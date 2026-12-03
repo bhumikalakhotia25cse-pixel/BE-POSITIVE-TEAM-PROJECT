@@ -161,3 +161,80 @@ test('location search returns city and PIN data and handles provider errors', as
 });
 
 // Load the real browser modules with only the globals those tests need.
+function mockBrowserGlobals(t, globals) {
+  for (const [name, value] of Object.entries(globals)) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, { value, configurable: true });
+    t.after(() => {
+      if (original) Object.defineProperty(globalThis, name, original);
+      else delete globalThis[name];
+    });
+  }
+}
+
+test('shared script starts safely without page-specific elements', async t => {
+  mockBrowserGlobals(t, {
+    document: { querySelector: () => null, querySelectorAll: () => [] },
+    location: { pathname: '/', search: '' },
+    localStorage: { getItem: () => null }
+  });
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: true, json: async () => [] }));
+  const errorLog = t.mock.method(console, 'error', () => {});
+  require('../public/js/app.js');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(
+    errorLog.mock.calls.map(call => call.arguments),
+    []
+  );
+});
+
+test('emergency deadline has a complete local default and clear validation feedback', t => {
+  const handlers = {};
+  const note = {};
+  const deadline = {
+    value: '',
+    validity: { badInput: false, rangeUnderflow: false },
+    setAttribute() {},
+    after(hint) {
+      this.hint = hint;
+    },
+    addEventListener(name, handler) {
+      handlers[name] = handler;
+    },
+    setCustomValidity() {}
+  };
+  const form = { querySelector: () => note };
+  const instant = new Date('2026-10-30T23:30:00+05:30').getTime();
+  class TestDate extends Date {
+    constructor(...args) {
+      super(...(args.length ? args : [instant]));
+    }
+    static now() {
+      return instant;
+    }
+  }
+  mockBrowserGlobals(t, {
+    document: {
+      querySelector: selector =>
+        selector === '#emergency-form [name="requiredBy"]'
+          ? deadline
+          : selector === '#emergency-form'
+            ? form
+            : null,
+      createElement: () => ({})
+    },
+    Date: TestDate
+  });
+  const { setupDates } = require('../public/js/features/forms.js');
+  setupDates();
+  assert.match(deadline.value, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
+  assert.equal(new Date(deadline.value).getTime(), instant + 3600000);
+  assert.match(deadline.hint.textContent, /both a date and a time/);
+  handlers.invalid();
+  assert.match(note.textContent, /Complete both/);
+  deadline.validity.rangeUnderflow = true;
+  handlers.invalid();
+  assert.match(note.textContent, /later than the current/);
+  handlers.input();
+  assert.equal(note.textContent, '');
+});
