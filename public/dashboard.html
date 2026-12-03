@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Dashboard — BE POSITIVE</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <a class="brand" href="index.html"> BE POSITIVE <span>+</span> </a>
+
+            <nav class="nav">
+                <a href="find-blood.html">Find Blood</a>
+                <a href="requests.html">Requests</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="signin.html">Sign In</a>
+                <a href="profile.html">Profile</a>
+                <a href="hospital-dashboard.html">Hospital Dashboard</a>
+
+                <a class="btn red" href="become-donor.html"> Become a Donor + </a>
+            </nav>
+        </header>
+
+        <main class="dashboard page">
+            <div class="eyebrow" id="dashboard-greeting">Welcome to BE POSITIVE 👋</div>
+
+            <h1>
+                You're ready<br />
+                to help.
+            </h1>
+
+            <div class="stats">
+                <div class="stat dark">
+                    <small>Registered Donors</small>
+                    <strong id="total-donors">0</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Open Requests</small>
+                    <strong id="open-requests">0</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Requests Today</small>
+                    <strong id="requests-today">0</strong>
+                </div>
+
+                <div class="stat white">
+                    <small>Blood Groups Needed</small>
+                    <strong id="blood-groups-needed">0</strong>
+                </div>
+            </div>
+
+            <section class="feed">
+                <div class="section-head">
+                    <h2>People near you need help</h2>
+
+                    <div class="rule"></div>
+                </div>
+
+                <div id="dashboard-requests">
+                    <p class="meta">Loading current blood requests...</p>
+                </div>
+            </section>
+
+            <section class="impact">
+                <h2>Your donation impact</h2>
+                <p id="dashboard-impact-message">
+                    Your donation history will appear here when donation records are available.
+                </p>
+                <div class="timeline" id="dashboard-donation-history">
+                    <p class="meta">No donation records available yet.</p>
+                </div>
+            </section>
+        </main>
+
+        <nav class="mobile-nav">
+            <a href="index.html"> Home </a>
+
+            <a href="find-blood.html"> Find </a>
+
+            <a class="alert" href="emergency.html"> + </a>
+
+            <a href="dashboard.html"> Impact </a>
+
+            <a href="profile.html"> Profile </a>
+        </nav>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>
