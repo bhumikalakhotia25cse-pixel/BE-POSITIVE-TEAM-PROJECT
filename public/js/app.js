@@ -173,3 +173,62 @@ function renderProfile() {
 }
 
 // Update dashboard statistics
+function render() {
+  const open = filterTrackedRequests(requests, 'open');
+  const unavailable = loadingError ? '—' : null;
+
+  text('#total-donors', unavailable ?? donors.length);
+  text('#hospital-total-donors', unavailable ?? donors.length);
+
+  text('#open-requests', unavailable ?? open.length);
+  text('#hospital-pending-count', unavailable ?? open.length);
+
+  const needed = new Set(open.map(item => item.bloodGroup)).size;
+
+  text('#blood-groups-needed', unavailable ?? needed);
+  text('#hospital-critical-groups', unavailable ?? needed);
+
+  text(
+    '#requests-today',
+    unavailable ??
+      requests.filter(item => new Date(item.createdAt).toDateString() === new Date().toDateString())
+        .length
+  );
+
+  text(
+    '#find-blood-network-count',
+    loadingError ||
+      `${donors.length} registered donor${donors.length === 1 ? '' : 's'} in this demo network.`
+  );
+
+  text(
+    '#dashboard-greeting',
+    activeDonor ? `Hey, ${activeDonor.name}. 👋` : 'Welcome to BE POSITIVE 👋'
+  );
+
+  const requestView = { activeDonor, loadingError };
+  renderRequests('#dashboard-requests', open, requestView);
+  const statusFilter = $('#request-status-filter');
+  if (statusFilter) {
+    const id = new URLSearchParams(location.search).get('id');
+    renderRequests('#all-requests-list', filterTrackedRequests(requests, statusFilter.value, id), {
+      ...requestView,
+      mode: 'track'
+    });
+  }
+  const hospitalFilter = $('#hospital-request-status-filter');
+  if (hospitalFilter) {
+    renderRequests('#hospital-requests', filterTrackedRequests(requests, hospitalFilter.value), {
+      ...requestView,
+      mode: 'manage',
+      onStatusSaved(statusLabel) {
+        text('#hospital-request-message', `Request marked ${statusLabel.toLowerCase()}.`);
+        render();
+      }
+    });
+  }
+
+  renderSearch();
+  renderProfile();
+}
+
